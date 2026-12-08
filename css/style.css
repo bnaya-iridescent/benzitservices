@@ -110,6 +110,11 @@ main {
         display: none;
     }
 
+    .site-navbar .navbar-collapse {
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+    }
+
     .site-navbar .nav-item.active .nav-link {
         color: var(--brand-salesforce);
     }
