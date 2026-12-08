@@ -1,0 +1,593 @@
+/* ==========================================================================
+   Benz IT Services - shared styles
+   ========================================================================== */
+
+:root {
+    --brand-dark: #1f2933;
+    --brand-primary: #0b5cad;
+    --brand-salesforce: #00a1e0;
+    --brand-accent: #f0f8ff;
+    --text-muted: #6c757d;
+    --radius: 12px;
+    --shadow-sm: 0 4px 8px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.15);
+    --nav-height: 136px;
+    --nav-height-shrunk: 76px;
+    --transition: 0.3s ease;
+
+    /* Per-service colour scheme */
+    --service-salesforce: #e3f2fd;
+    --service-web: #e1bee7;
+    --service-it-support: #c8e6c9;
+    --service-it-training: #fff9c4;
+    --service-software: #ffccbc;
+    --service-other: #b3e5fc;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    padding-top: var(--nav-height);
+    color: #333;
+    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar (sticky, shrinks on scroll)
+   -------------------------------------------------------------------------- */
+.site-navbar {
+    transition: padding var(--transition), box-shadow var(--transition), background-color var(--transition);
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.site-navbar .navbar-brand img {
+    height: 120px;
+    transition: height var(--transition);
+}
+
+.site-navbar.navbar-shrink {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.site-navbar.navbar-shrink .navbar-brand img {
+    height: 64px;
+}
+
+.site-navbar .nav-link {
+    position: relative;
+    font-weight: 500;
+    padding-left: 0.85rem !important;
+    padding-right: 0.85rem !important;
+}
+
+.site-navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.2rem;
+    height: 2px;
+    background: var(--brand-salesforce);
+    transform: scaleX(0);
+    transition: transform var(--transition);
+}
+
+.site-navbar .nav-link:hover::after,
+.site-navbar .nav-item.active .nav-link::after {
+    transform: scaleX(1);
+}
+
+.site-navbar .nav-item.active .nav-link {
+    color: #fff;
+}
+
+@media (max-width: 991.98px) {
+    body {
+        padding-top: 96px;
+    }
+
+    .site-navbar .navbar-brand img {
+        height: 72px;
+    }
+
+    .site-navbar.navbar-shrink .navbar-brand img {
+        height: 56px;
+    }
+
+    .site-navbar .nav-link::after {
+        display: none;
+    }
+
+    .site-navbar .nav-item.active .nav-link {
+        color: var(--brand-salesforce);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Headers / heroes
+   -------------------------------------------------------------------------- */
+.hero {
+    background: linear-gradient(135deg, #1f2933 0%, #0b5cad 60%, #00a1e0 100%);
+    color: #fff;
+    padding: 90px 0;
+}
+
+.hero .lead {
+    font-size: 1.35rem;
+    opacity: 0.92;
+}
+
+.page-header {
+    background: linear-gradient(135deg, #1f2933 0%, #0b5cad 100%);
+    color: #fff;
+    padding: 60px 0;
+}
+
+.page-header.page-header-salesforce {
+    background: linear-gradient(135deg, #032d60 0%, #0176d3 60%, #00a1e0 100%);
+}
+
+.page-header p {
+    opacity: 0.9;
+    font-size: 1.15rem;
+}
+
+.btn-cta {
+    background: var(--brand-salesforce);
+    border-color: var(--brand-salesforce);
+    color: #fff;
+    padding: 0.7rem 1.6rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.btn-cta:hover,
+.btn-cta:focus {
+    background: #008cc4;
+    border-color: #008cc4;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-outline-light {
+    border-radius: 50px;
+    padding: 0.7rem 1.6rem;
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Sections
+   -------------------------------------------------------------------------- */
+.section {
+    padding: 70px 0;
+}
+
+.section-title {
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+}
+
+.services-section,
+.about-section,
+.contact-section {
+    padding: 50px 0;
+}
+
+/* --------------------------------------------------------------------------
+   Cards (shared hover treatment)
+   -------------------------------------------------------------------------- */
+.card-hover {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-hover .card-body {
+    padding: 1.75rem;
+}
+
+.card-hover .card-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: var(--brand-primary);
+}
+
+.service-card ul {
+    padding-left: 1.2rem;
+    margin-bottom: 0;
+}
+
+.service-card ul li {
+    margin-bottom: 0.35rem;
+}
+
+/* Per-service colour scheme (preserved from original site) */
+.service-salesforce { background-color: var(--service-salesforce); }
+.service-web { background-color: var(--service-web); }
+.service-it-support { background-color: var(--service-it-support); }
+.service-it-training { background-color: var(--service-it-training); }
+.service-software { background-color: var(--service-software); }
+.service-other { background-color: var(--service-other); }
+
+.about-card {
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    height: 100%;
+}
+
+.about-card-1 { background-color: #f0f8ff; }
+.about-card-2 { background-color: #e6e6fa; }
+.about-card-3 { background-color: #ffe4e1; }
+
+/* Highlights / stats */
+.highlight {
+    text-align: center;
+    padding: 1.75rem 1rem;
+    background: #fff;
+}
+
+.highlight .highlight-number {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+    line-height: 1.1;
+}
+
+.highlight .highlight-label {
+    color: var(--text-muted);
+}
+
+/* Why choose us */
+.why-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+}
+
+.why-row {
+    padding: 20px;
+    border-radius: var(--radius);
+}
+
+.why-row.alt {
+    background-color: #f8f9fa;
+}
+
+/* Process timeline */
+.process-steps {
+    counter-reset: step;
+}
+
+.process-step {
+    position: relative;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: #fff;
+    height: 100%;
+}
+
+.process-step::before {
+    counter-increment: step;
+    content: counter(step);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: var(--brand-salesforce);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.process-step h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.process-step p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+}
+
+/* Industry / solution cards */
+.solution-card {
+    background: #fff;
+    border-top: 4px solid var(--brand-salesforce);
+}
+
+.solution-card .badge {
+    font-weight: 500;
+    margin: 0 0.25rem 0.35rem 0;
+}
+
+/* Testimonials carousel */
+.testimonials {
+    background: #f8f9fa;
+}
+
+.testimonial {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 3.5rem 3rem;
+    text-align: center;
+}
+
+.testimonial blockquote {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: #444;
+}
+
+.testimonial .fa-quote-left {
+    color: var(--brand-salesforce);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.testimonial .testimonial-author {
+    font-weight: 600;
+    color: var(--brand-dark);
+}
+
+.testimonials .carousel-control-prev-icon,
+.testimonials .carousel-control-next-icon {
+    background-color: var(--brand-dark);
+    border-radius: 50%;
+    padding: 1rem;
+    background-size: 50% 50%;
+}
+
+.testimonials .carousel-indicators li {
+    background-color: var(--brand-dark);
+}
+
+/* CTA band */
+.cta-band {
+    background: linear-gradient(135deg, #0b5cad 0%, #00a1e0 100%);
+    color: #fff;
+    padding: 60px 0;
+}
+
+/* FAQ accordion */
+.faq-accordion .card {
+    border: none;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.faq-accordion .card-header {
+    background: #fff;
+    border-bottom: none;
+    padding: 0;
+}
+
+.faq-accordion .btn-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    padding: 1.1rem 1.5rem;
+    color: var(--brand-dark);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: normal;
+}
+
+.faq-accordion .btn-link:hover,
+.faq-accordion .btn-link:focus {
+    color: var(--brand-primary);
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.faq-accordion .btn-link .fa-chevron-down {
+    transition: transform var(--transition);
+    margin-left: 1rem;
+    flex-shrink: 0;
+}
+
+.faq-accordion .btn-link:not(.collapsed) .fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+.faq-accordion .card-body {
+    padding: 0 1.5rem 1.25rem;
+    color: #555;
+}
+
+.faq-category {
+    margin: 2.5rem 0 1rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+}
+
+/* Contact form */
+.contact-card {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.contact-card .card-header {
+    border-bottom: none;
+}
+
+.required-mark {
+    color: #dc3545;
+}
+
+/* Footer */
+.site-footer {
+    background: var(--brand-dark);
+    color: rgba(255, 255, 255, 0.75);
+    padding: 50px 0 20px;
+    flex-shrink: 0;
+}
+
+.site-footer h5 {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.site-footer a {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.site-footer a:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.site-footer ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.site-footer ul li {
+    margin-bottom: 0.4rem;
+}
+
+.site-footer .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    font-size: 0.9rem;
+}
+
+.site-footer .footer-logo {
+    height: 64px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+/* Back to top */
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: var(--brand-salesforce);
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+    z-index: 1040;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover,
+.back-to-top:focus {
+    background: #008cc4;
+    outline: none;
+}
+
+/* Scroll-triggered fade-in */
+.js-enabled .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js-enabled .fade-in.visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .js-enabled .fade-in,
+    .card-hover,
+    .btn-cta,
+    .back-to-top,
+    .site-navbar,
+    .site-navbar .navbar-brand img {
+        transition: none;
+        transform: none;
+    }
+
+    .js-enabled .fade-in {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero {
+        padding: 60px 0;
+    }
+
+    .section {
+        padding: 50px 0;
+    }
+
+    .testimonial {
+        padding: 1.5rem 1rem 3rem;
+    }
+}
+
+/* Offset in-page anchors for the fixed navbar */
+[id] {
+    scroll-margin-top: 100px;
+}
