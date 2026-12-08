@@ -30,7 +30,8 @@
     };
 
     var OTHER_SERVICE_VALUE = 'Other Services';
-    var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var EMAIL_PATTERN = /^[^\s@]+@(?!.*\.\.)[^\s@.][^\s@]*\.[^\s@.]{2,}$/;
+    var PHONE_PATTERN = /^\+?[0-9\s().-]{6,20}(\s*(x|ext\.?|extension|#)\s*\d{1,6})?$/i;
 
     function currentPage() {
         if (document.body.dataset.page) {
@@ -256,7 +257,7 @@
             }
 
             var phone = $.trim($phone.val());
-            if (phone && !/^[0-9+()\s-]{6,20}$/.test(phone)) {
+            if (phone && !PHONE_PATTERN.test(phone)) {
                 setFieldError($phone, 'Please enter a valid phone number.');
                 valid = false;
             }
