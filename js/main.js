@@ -31,7 +31,7 @@
 
     var OTHER_SERVICE_VALUE = 'Other Services';
     var EMAIL_PATTERN = /^[^\s@]+@(?!.*\.\.)[^\s@.][^\s@]*\.[^\s@.]{2,}$/;
-    var PHONE_PATTERN = /^[0-9+\s().-]{6,20}(\s*(x|ext\.?|extension|#)\s*\d{1,6})?$/i;
+    var PHONE_PATTERN = /^[0-9+\s().-]{6,25}(\s*(x|ext\.?|extension|#)\s*\d{1,6})?$/i;
 
     function currentPage() {
         if (document.body.dataset.page) {
